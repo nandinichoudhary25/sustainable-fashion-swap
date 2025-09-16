@@ -35,7 +35,7 @@ const Chat = () => {
       console.log("fetching----------------------00");
       try {
         const response = await fetch(
-          "http://localhost:5000/api/messages/conversations",
+          `${import.meta.env.VITE_API_URL}/api/messages/conversations`,
           {
             credentials: "include",
           }
@@ -67,7 +67,7 @@ const Chat = () => {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/messages/${activeConversation._id}`,
+          `${import.meta.env.VITE_API_URL}/api/messages/${activeConversation._id}`,
           {
             credentials: "include",
           }

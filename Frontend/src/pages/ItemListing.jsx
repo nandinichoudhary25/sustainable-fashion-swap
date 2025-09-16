@@ -13,13 +13,17 @@ const ItemListing = () => {
     price: "",
   })
 
-   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+   const API_URL = import.meta.env.VITE_API_URL 
 
     useEffect(() => {
     const fetchItems = async () => {
       try {
         setLoading(true)
-        const response = await fetch(`${API_URL}/api/items/list`)
+        // const response = await fetch(`${API_URL}/api/items/list`)
+
+        const response = await fetch(`${API_URL}/api/items/list`,  {
+          credentials: "include",
+        })
 
         if (!response.ok) {
           throw new Error("Failed to fetch items")
@@ -94,21 +98,6 @@ const ItemListing = () => {
         </div>
       )
     }
-
-  // return (
-  //   <div className="item-listing-container main">
-  //     <h2>Available Items</h2>
-  //     <div className="item-grid">
-  //       {
-  //         items.map((item)=>(
-            
-  //           <ItemCard  key={item._id}  _id={item._id}  img={item.imageUrls?.[0]} title={item.name} size={item.size} price={item.price} />
-  
-  //         ))
-  //       }
-  //     </div>
-  //   </div>
-  // );
 
   return (
     <div className="item-listing-container main">

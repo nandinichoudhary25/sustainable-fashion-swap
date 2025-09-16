@@ -64,7 +64,7 @@ const UserProfilePage = () => {
     <div className="profile-card">
       <div className="profile-content">
         <div className="profile-avatar">
-          <img src={user.profilePicture || "/placeholder.jpg"} alt={user.name} />
+          <img src={user.profilePic || "/placeholder.jpg"} alt={user.name} />
         </div>
 
         <div className="profile-info">
